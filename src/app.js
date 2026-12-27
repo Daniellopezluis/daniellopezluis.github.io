@@ -1,4 +1,4 @@
-import { META, UI, ESSAY, NOTES, TIMELINE, CREDENTIALS, PRINT_CV } from './data/essay.js';
+import { META, UI, ESSAY, NOTES, TIMELINE } from './data/essay.js';
 
 const STORAGE_LANG_KEY = 'lifesheet:lang';
 const MOBILE_BREAKPOINT = 920;
@@ -247,87 +247,6 @@ function renderNotFound(ui) {
   `;
 }
 
-function renderPrintCv() {
-  const h = PRINT_CV.headings[state.lang];
-
-  const experienceHtml = PRINT_CV.experience
-    .map(
-      (job) => `
-      <article class="print-job">
-        <div class="print-job-head">
-          <div>
-            <span class="print-job-company">${escapeHtml(job.company)}</span>
-            <span class="print-job-sep"> — </span>
-            <span class="print-job-role">${escapeHtml(t(job.role))}</span>
-          </div>
-          <span class="print-job-meta">${escapeHtml(t(job.period))} · ${escapeHtml(t(job.location))}</span>
-        </div>
-        <ul class="print-bullets">
-          ${t(job.bullets)
-            .map((b) => `<li>${escapeHtml(b)}</li>`)
-            .join('')}
-        </ul>
-        <p class="print-stack">${escapeHtml(job.stack)}</p>
-      </article>
-    `
-    )
-    .join('');
-
-  const skillsHtml = PRINT_CV.skills
-    .map(
-      (s) => `
-      <div class="print-skill-row">
-        <span class="print-skill-key">${escapeHtml(t(s.label))}</span>
-        <span class="print-skill-val">${escapeHtml(s.value)}</span>
-      </div>
-    `
-    )
-    .join('');
-
-  const edu = PRINT_CV.education;
-
-  return `
-    <section class="print-cv" aria-hidden="true">
-      <header class="print-head">
-        <div>
-          <h1 class="print-name">${escapeHtml(META.name)}</h1>
-          <p class="print-title">${escapeHtml(t(PRINT_CV.roleTitle))}</p>
-        </div>
-        <div class="print-contact">
-          <div>${escapeHtml(META.email)}</div>
-          <div>linkedin.com/in/daniellopezl</div>
-          <div>${escapeHtml(t(META.location))}</div>
-        </div>
-      </header>
-
-      <p class="print-summary">${escapeHtml(t(PRINT_CV.summary))}</p>
-
-      <h2 class="print-section">${escapeHtml(h.experience)}</h2>
-      ${experienceHtml}
-
-      <h2 class="print-section">${escapeHtml(h.education)}</h2>
-      <article class="print-job">
-        <div class="print-job-head">
-          <div>
-            <span class="print-job-company">${escapeHtml(edu.institution)}</span>
-            <span class="print-job-sep"> — </span>
-            <span class="print-job-role">${escapeHtml(t(edu.degree))}</span>
-          </div>
-          <span class="print-job-meta">${escapeHtml(edu.period)} · ${escapeHtml(edu.location)}</span>
-        </div>
-        <p class="print-edu-detail">${escapeHtml(t(edu.detail))}</p>
-      </article>
-
-      <h2 class="print-section">${escapeHtml(h.skills)}</h2>
-      <div class="print-skills-grid">${skillsHtml}</div>
-
-      <h2 class="print-section">${escapeHtml(h.credentials)}</h2>
-      <p class="print-cred-line">${escapeHtml(CREDENTIALS.certifications.join(' · '))}</p>
-      <p class="print-stack">${escapeHtml(t(CREDENTIALS.languages))}</p>
-    </section>
-  `;
-}
-
 function render() {
   const app = document.getElementById('app');
   const ui = UI[state.lang];
@@ -338,7 +257,6 @@ function render() {
       ${renderTopbar(ui)}
       ${state.route.view === '404' ? renderNotFound(ui) : renderHome(ui)}
     </div>
-    ${renderPrintCv()}
   `;
 
   if (state.route.view === 'home') {
@@ -379,8 +297,6 @@ document.addEventListener('click', (e) => {
       syncActiveNote();
     } else if (action === 'copy-email') {
       copyEmail();
-    } else if (action === 'print') {
-      window.print();
     } else if (action === 'home') {
       e.preventDefault();
       state.route = { view: 'home' };

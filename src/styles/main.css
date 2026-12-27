@@ -446,12 +446,6 @@ button {
   margin: 0 0 24px;
 }
 
-/* ---------- Print-Only Container ---------- */
-
-.print-cv {
-  display: none;
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;

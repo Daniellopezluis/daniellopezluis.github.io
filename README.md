@@ -1,23 +1,26 @@
 # lifesheet
 
-A quiet, utilitarian living CV for **Daniel Lopez Luis** — structured as a short first-person essay with interactive margin notes.
+Personal site & living CV for **Daniel Lopez Luis** — live at [daniellopezluis.github.io](https://daniellopezluis.github.io).
 
-## Structure
+Zero build step, pure HTML/CSS/ES modules, bilingual (`en / es`), with static single-page PDF CVs.
+
+## Files
 
 - `index.html` — entry point
-- `src/data/essay.js` — single source of truth for EN/ES prose, margin notes, and timeline
-- `src/app.js` — lightweight SPA logic (margin notes, timeline expand, EN/ES, print, 404)
-- `src/styles/main.css` — utilitarian dark editorial layout (`#0a0a0a`)
-- `src/styles/print.css` — clean recruiter print / PDF stylesheet
-- `.github/workflows/deploy.yml` — automatic GitHub Pages deployment
+- `src/data/essay.js` — essay copy, margin notes, and timeline (`en / es`)
+- `src/app.js` — SPA state, margin notes, timeline, and language toggle
+- `src/styles/main.css` — utilitarian dark layout
+- `daniel_lopez_cv.pdf` / `daniel_lopez_cv_es.pdf` — static 1-page PDF resumes
+- `scripts/build_cv.py` — regenerates both PDFs via headless Chrome
 
-## Local Preview
+## Local preview
 
 ```bash
 python -m http.server 8000
 ```
 
-## GitHub Pages & Custom Domain
+## Updating
 
-1. Push to GitHub and set **Settings → Pages → Source: GitHub Actions**.
-2. To use a custom domain, add a `CNAME` file in the repo root with your domain, point your DNS (`A` records for apex or `CNAME` for subdomain) to GitHub Pages, and enable **Enforce HTTPS**.
+- Edit web copy in `src/data/essay.js`.
+- Edit CV PDFs in `scripts/build_cv.py` and run `python scripts/build_cv.py`.
+- Push to `main` — GitHub Actions deploys automatically to GitHub Pages.
