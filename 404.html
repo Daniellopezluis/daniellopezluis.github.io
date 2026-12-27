@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting — Daniel Lopez Luis</title>
+  <script>
+    // Preserve GitHub Pages base path (works for both username.github.io/lifesheet and custom domains)
+    var segments = window.location.pathname.split('/').filter(Boolean);
+    var base = window.location.hostname.endsWith('github.io') && segments.length > 0
+      ? '/' + segments[0] + '/'
+      : '/';
+    window.location.replace(base + '#/404');
+  </script>
+</head>
+<body style="background:#0c0d0f;color:#edeff3;font-family:monospace;padding:2rem;">
+  Redirecting…
+</body>
+</html>
